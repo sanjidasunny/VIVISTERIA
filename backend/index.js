@@ -1,3 +1,4 @@
+require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
 const connectDB = require("./database");
@@ -17,14 +18,10 @@ const port = 5000;
 connectDB();
 const allowedOrigins = [
   'http://localhost:3000',
-  'https://vivisteria.vercel.app'
-];
+  process.env.Frontend_URL,
+].filter(Boolean);
 
-
-
-
-// CORS middleware
-app.use(cors({
+const corsOptions = {
   origin: function (origin, callback) {
     if (allowedOrigins.includes(origin) || !origin) {
       callback(null, true);
@@ -34,7 +31,10 @@ app.use(cors({
   },
   methods: ['POST', 'GET', 'PUT', 'DELETE'],
   allowedHeaders: ['Content-Type', 'authToken'],
-}));
+};
+
+// CORS middleware
+app.use(cors(corsOptions));
 
 // Body parsing middleware
 app.use(express.json());
@@ -49,7 +49,7 @@ app.use('/api', paymentRoute);
 app.use('/api', myOrderRoute);
 
 // Handle CORS preflight requests
-app.options('*', cors());
+app.options('*', cors(corsOptions));
 
 // Test route
 app.get('/', (req, res) => {

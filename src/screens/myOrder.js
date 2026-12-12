@@ -14,7 +14,7 @@ export default function MyOrder() {
         const userEmail = localStorage.getItem("userEmail");
         const response = await axios.post(
           // "http://localhost:5000/api/myorderData",
-          "https://vivisteria-2lrx.vercel.app/api/myorderData",
+          `${process.env.REACT_APP_FRONTEND_URL}/api/myorderData`,
           { email: userEmail },
           { headers: { "Content-Type": "application/json" } }
         );

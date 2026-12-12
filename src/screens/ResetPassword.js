@@ -25,7 +25,7 @@ export default function ResetPassword() {
         try {
             const response = await axios.put(
                 // `http://localhost:5000/api/password/reset`,
-                `https://vivisteria-2lrx.vercel.app/api/password/reset`,
+                `${process.env.REACT_APP_FRONTEND_URL}/api/password/reset`,
                 {
                     id, password
                 })

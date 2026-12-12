@@ -17,7 +17,7 @@ function Login() {
     try {
       const response = await axios.post(
         // 'http://localhost:5000/api/loginuser',
-        'https://vivisteria-2lrx.vercel.app/api/loginuser',
+        `${process.env.REACT_APP_FRONTEND_URL}/api/loginuser`,
         {
           email: credentials.email,
           password: credentials.password,
@@ -63,7 +63,7 @@ function Login() {
     try {
       const response = await axios.post(
         // `http://localhost:5000/api/user/resend`,
-        `https://vivisteria-2lrx.vercel.app/api/user/resend`,
+        `${process.env.REACT_APP_FRONTEND_URL}/api/user/resend`,
         {
           email: credentials.email,
           password: credentials.password,
@@ -81,7 +81,7 @@ function Login() {
     try {
       const response = await axios.post(
         // `http://localhost:5000/api/google/login`,
-        `https://vivisteria-2lrx.vercel.app/api/google/login`,
+        `${process.env.REACT_APP_FRONTEND_URL}/api/google/login`,
         {
           name: e.name,
           email: e.email,

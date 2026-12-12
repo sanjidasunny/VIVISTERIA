@@ -27,7 +27,7 @@ const isAuthenticated = async () => {
             try {
                 const response = await axios.post(
                     // `http://localhost:5000/api/refresh-token`,
-                    `https://vivisteria-2lrx.vercel.app/api/refresh-token`,
+                    `${process.env.REACT_APP_FRONTEND_URL}/api/refresh-token`,
                     { refreshToken }
                 );
 

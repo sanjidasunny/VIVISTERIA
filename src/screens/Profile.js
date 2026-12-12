@@ -20,7 +20,7 @@ function Profile() {
   useEffect(() => {
     const fetchProfile = async () => {
       try {
-        const response = await axios.post("https://vivisteria-2lrx.vercel.app/api/profile", {
+        const response = await axios.post(`${process.env.REACT_APP_FRONTEND_URL}/api/profile`, {
           id: localStorage.getItem("userID"),
         });
         setProfileData(response.data.profileData);

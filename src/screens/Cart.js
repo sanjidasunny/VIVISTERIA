@@ -32,7 +32,7 @@ function Cart({ showPayment }) {
 
     axios.post(
       // "http://localhost:5000/api/payment",
-      "https://vivisteria-2lrx.vercel.app/api/payment",
+      `${process.env.REACT_APP_FRONTEND_URL}/api/payment`,
       {
 
         email: localStorage.getItem("userEmail"),

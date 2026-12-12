@@ -23,7 +23,7 @@ const Reviews = () => {
     try {
       const response = await axios.post(
         // "http://localhost:5000/api/displayreviews",
-        "https://vivisteria-2lrx.vercel.app/api/displayreviews",
+        `${process.env.REACT_APP_FRONTEND_URL}/api/displayreviews`,
         {}, {
         headers: {
           "Content-Type": "application/json",
@@ -49,7 +49,7 @@ const Reviews = () => {
         // Edit existing review
         const response = await axios.put(
           // `http://localhost:5000/api/review/${editReviewId}`,
-          `https://vivisteria-2lrx.vercel.app/api/review/${editReviewId}`,
+          `${process.env.REACT_APP_FRONTEND_URL}/api/review/${editReviewId}`,
           { comment: newReview },
           {
             headers: {
@@ -64,7 +64,7 @@ const Reviews = () => {
         // Add new review
         const response = await axios.post(
           // "http://localhost:5000/api/review",
-          "https://vivisteria-2lrx.vercel.app/api/review",
+          `${process.env.REACT_APP_FRONTEND_URL}/api/review`,
           {
             comment: newReview,
             userId: localStorage.getItem("userID"),
@@ -93,7 +93,7 @@ const Reviews = () => {
     try {
       const response = await axios.delete(
         // `http://localhost:5000/api/review/${reviewId}`,
-        `https://vivisteria-2lrx.vercel.app/api/review/${reviewId}`,
+        `${process.env.REACT_APP_FRONTEND_URL}/api/review/${reviewId}`,
         {
           headers: {
             "Content-Type": "application/json",

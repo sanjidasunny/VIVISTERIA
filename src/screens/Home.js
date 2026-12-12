@@ -16,11 +16,13 @@ function Home() {
   const isAdmin = localStorage.getItem("adminStatus") === 'true';
 
   const loadData = async () => {
+
     try {
 
+      console.log('REACT_APP_FRONTEND_URL:', process.env.REACT_APP_FRONTEND_URL);
       const response = await axios.post(
         // 'http://localhost:5000/api/foodData',
-        'https://vivisteria-2lrx.vercel.app/api/foodData',
+        `${process.env.REACT_APP_FRONTEND_URL}/api/foodData`,
         {
           headers: {
             'Content-Type': 'application/json',

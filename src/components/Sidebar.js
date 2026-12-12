@@ -8,7 +8,7 @@ export default function Sidebar({ selectedCategory, setSelectedCategory }) {
     try {
       let response = await fetch(
         // "http://localhost:5000/api/foodCategory"
-        "https://vivisteria-2lrx.vercel.app/api/foodCategory"
+        `${process.env.REACT_APP_FRONTEND_URL}/api/foodCategory`
         , {
           method: "POST",
           headers: {

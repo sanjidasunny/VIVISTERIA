@@ -20,7 +20,7 @@ export default function AddItem() {
             try {
                 const response = await fetch(
                     // 'http://localhost:5000/api/foodCategory',
-                    'https://vivisteria-2lrx.vercel.app/api/foodCategory',
+                    `${process.env.REACT_APP_FRONTEND_URL}/api/foodCategory`,
                     {
                         method: 'POST',
                         headers: {
@@ -108,7 +108,7 @@ export default function AddItem() {
         try {
             const response = await fetch(
                 // 'http://localhost:5000/api/addFoodItem',
-                'https://vivisteria-2lrx.vercel.app/api/addFoodItem',
+                `${process.env.REACT_APP_FRONTEND_URL}/api/addFoodItem`,
                 {
                     method: 'POST',
                     headers: {

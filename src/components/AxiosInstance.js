@@ -3,7 +3,7 @@ import axios from 'axios';
 const axiosInstance = axios.create({
     baseURL:
         // 'http://localhost:5000/api',
-        'https://vivisteria-2lrx.vercel.app/api',
+        `${process.env.REACT_APP_FRONTEND_URL}/api`,
 });
 
 axiosInstance.interceptors.request.use(
@@ -16,7 +16,7 @@ axiosInstance.interceptors.request.use(
             try {
                 const response = await axios.post(
                     // 'http://localhost:5000/api/refresh-token',
-                    'https://vivisteria-2lrx.vercel.app/api/refresh-token',
+                    `${process.env.REACT_APP_FRONTEND_URL}/api/refresh-token`,
                     { refreshToken });
                 token = response.data.token;
                 localStorage.setItem('authToken', token);

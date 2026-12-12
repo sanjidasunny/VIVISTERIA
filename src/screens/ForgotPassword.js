@@ -11,7 +11,7 @@ function ForgotPassword() {
         try {
             const response = await axios.post(
                 // 'http://localhost:5000/api/forgot-password',
-                'https://vivisteria-2lrx.vercel.app/api/forgot-password',
+                `${process.env.REACT_APP_FRONTEND_URL}/api/forgot-password`,
                 {
                     email
                 }

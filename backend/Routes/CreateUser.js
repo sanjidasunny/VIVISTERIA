@@ -241,7 +241,7 @@ router.get("/:id/verify/:token", async (req, res) => {
 
         await user.updateOne({ _id: user._id, isVerified: true })
         await Token.deleteOne({ _id: token._id });
-        res.redirect(`https://vivisteria.vercel.app/login`)
+        res.redirect(`${process.env.Frontend_URL}/login`)
 
 
     } catch (error) {
@@ -284,7 +284,7 @@ router.get('/reset-password/:id/:token', async (req, res) => {
         if (verify) {
             const email = user.email;
             // return res.redirect(`http://localhost:3000/resetPassword?id=${id}&email=${email}`);
-            res.redirect(`https://vivisteria.vercel.app/resetPassword?id=${id}&email=${email}`);
+            res.redirect(`${process.env.Frontend_URL}/resetPassword?id=${id}&email=${email}`);
         } else {
             return res.json({ success: false, error: "Invalid token" });
         }

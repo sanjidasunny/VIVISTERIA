@@ -29,7 +29,7 @@ const EditModal = ({ isOpen, onRequestClose, foodItem, onSave }) => {
             try {
                 const response = await fetch(
                     //'http://localhost:5000/api/foodCategory',
-                    'https://vivisteria-2lrx.vercel.app/api/foodCategory',
+                    `${process.env.REACT_APP_FRONTEND_URL}/api/foodCategory`,
                     {
                         method: 'POST',
                         headers: {
@@ -69,7 +69,7 @@ const EditModal = ({ isOpen, onRequestClose, foodItem, onSave }) => {
         };
 
         try {
-            const response = await fetch(`https://vivisteria-2lrx.vercel.app/api/foodData/${foodItem._id}`, {
+            const response = await fetch(`${process.env.REACT_APP_FRONTEND_URL}/api/foodData/${foodItem._id}`, {
                 method: "PUT",
                 headers: {
                     "Content-Type": "application/json",

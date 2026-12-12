@@ -31,7 +31,7 @@ function Signup() {
     try {
       const response = await axios.post(
         // 'http://localhost:5000/api/createuser',
-        'https://vivisteria-2lrx.vercel.app/api/createuser',
+        `${process.env.REACT_APP_FRONTEND_URL}/api/createuser`,
         {
           name: credentials.name,
           email: credentials.email,
@@ -76,7 +76,7 @@ function Signup() {
     try {
       const response = await axios.post(
         // `http://localhost:5000/api/google/login`,
-        `https://vivisteria-2lrx.vercel.app/api/google/login`,
+        `${process.env.REACT_APP_FRONTEND_URL}/api/google/login`,
         {
           name: e.name,
           email: e.email,

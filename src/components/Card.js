@@ -80,7 +80,7 @@ function Card(props) {
     try {
       const response = await fetch(
         // `http://localhost:5000/api/foodData/${props.foodItem._id}`,
-        `https://vivisteria-2lrx.vercel.app/api/foodData/${props.foodItem._id}`,
+        `${process.env.REACT_APP_FRONTEND_URL}/api/foodData/${props.foodItem._id}`,
         {
           method: 'DELETE',
         });
